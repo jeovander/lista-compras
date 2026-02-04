@@ -1,0 +1,252 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Lista de Compras - Mercado</title>
+    <style>
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+        
+        body {
+            font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+            background: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
+            min-height: 100vh;
+            padding: 20px;
+        }
+        
+        .container {
+            max-width: 600px;
+            margin: 0 auto;
+            background: white;
+            border-radius: 15px;
+            padding: 30px;
+            box-shadow: 0 10px 30px rgba(0,0,0,0.3);
+        }
+        
+        h1 {
+            text-align: center;
+            color: #333;
+            margin-bottom: 10px;
+            font-size: 28px;
+        }
+        
+        .verse {
+            text-align: center;
+            font-size: 12px;
+            color: #666;
+            font-style: italic;
+            margin-bottom: 25px;
+            padding-bottom: 15px;
+            border-bottom: 2px solid #f0f0f0;
+        }
+        
+        .category {
+            margin-bottom: 25px;
+        }
+        
+        .category-title {
+            background: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
+            color: white;
+            padding: 10px 15px;
+            border-radius: 8px;
+            font-size: 18px;
+            margin-bottom: 10px;
+            font-weight: bold;
+        }
+        
+        .item {
+            padding: 8px 15px;
+            font-size: 16px;
+            display: flex;
+            align-items: center;
+            transition: background 0.2s;
+        }
+        
+        .item:hover {
+            background: #f8f9ff;
+        }
+        
+        .item input[type="checkbox"] {
+            width: 20px;
+            height: 20px;
+            margin-right: 12px;
+            cursor: pointer;
+        }
+        
+        .item.checked {
+            text-decoration: line-through;
+            color: #999;
+        }
+        
+        .reset-btn {
+            display: block;
+            width: 100%;
+            padding: 15px;
+            background: #ff6b6b;
+            color: white;
+            border: none;
+            border-radius: 8px;
+            font-size: 16px;
+            font-weight: bold;
+            cursor: pointer;
+            margin-top: 20px;
+            transition: background 0.3s;
+        }
+        
+        .reset-btn:hover {
+            background: #ee5a52;
+        }
+    </style>
+</head>
+<body>
+    <div class="container">
+        <h1>🛒 Lista de Compras do Mês</h1>
+        <div class="verse">"Os planos de quem é dedicado só trazem lucro" - Provérbios 21:5</div>
+        
+        <div class="category">
+            <div class="category-title">🥩 CARNES</div>
+            <label class="item">
+                <input type="checkbox" onchange="toggleItem(this)">
+                <span>Frango</span>
+            </label>
+            <label class="item">
+                <input type="checkbox" onchange="toggleItem(this)">
+                <span>Carne moída</span>
+            </label>
+            <label class="item">
+                <input type="checkbox" onchange="toggleItem(this)">
+                <span>Linguiça</span>
+            </label>
+            <label class="item">
+                <input type="checkbox" onchange="toggleItem(this)">
+                <span>Peito de frango</span>
+            </label>
+        </div>
+
+        <div class="category">
+            <div class="category-title">🥬 LEGUMES E VERDURAS</div>
+            <label class="item">
+                <input type="checkbox" onchange="toggleItem(this)">
+                <span>Alface</span>
+            </label>
+            <label class="item">
+                <input type="checkbox" onchange="toggleItem(this)">
+                <span>Tomate</span>
+            </label>
+            <label class="item">
+                <input type="checkbox" onchange="toggleItem(this)">
+                <span>Cebola</span>
+            </label>
+            <label class="item">
+                <input type="checkbox" onchange="toggleItem(this)">
+                <span>Batata</span>
+            </label>
+            <label class="item">
+                <input type="checkbox" onchange="toggleItem(this)">
+                <span>Cenoura</span>
+            </label>
+        </div>
+
+        <div class="category">
+            <div class="category-title">🍎 FRUTAS</div>
+            <label class="item">
+                <input type="checkbox" onchange="toggleItem(this)">
+                <span>Banana</span>
+            </label>
+            <label class="item">
+                <input type="checkbox" onchange="toggleItem(this)">
+                <span>Maçã</span>
+            </label>
+            <label class="item">
+                <input type="checkbox" onchange="toggleItem(this)">
+                <span>Laranja</span>
+            </label>
+            <label class="item">
+                <input type="checkbox" onchange="toggleItem(this)">
+                <span>Mamão</span>
+            </label>
+            <label class="item">
+                <input type="checkbox" onchange="toggleItem(this)">
+                <span>Melancia</span>
+            </label>
+        </div>
+
+        <div class="category">
+            <div class="category-title">🥛 LATICÍNIOS</div>
+            <label class="item">
+                <input type="checkbox" onchange="toggleItem(this)">
+                <span>Leite</span>
+            </label>
+            <label class="item">
+                <input type="checkbox" onchange="toggleItem(this)">
+                <span>Queijo</span>
+            </label>
+            <label class="item">
+                <input type="checkbox" onchange="toggleItem(this)">
+                <span>Iogurte</span>
+            </label>
+            <label class="item">
+                <input type="checkbox" onchange="toggleItem(this)">
+                <span>Manteiga</span>
+            </label>
+        </div>
+
+        <div class="category">
+            <div class="category-title">🍞 PADARIA</div>
+            <label class="item">
+                <input type="checkbox" onchange="toggleItem(this)">
+                <span>Pão francês</span>
+            </label>
+            <label class="item">
+                <input type="checkbox" onchange="toggleItem(this)">
+                <span>Pão de forma</span>
+            </label>
+        </div>
+
+        <div class="category">
+            <div class="category-title">🧴 LIMPEZA</div>
+            <label class="item">
+                <input type="checkbox" onchange="toggleItem(this)">
+                <span>Detergente</span>
+            </label>
+            <label class="item">
+                <input type="checkbox" onchange="toggleItem(this)">
+                <span>Sabão em pó</span>
+            </label>
+            <label class="item">
+                <input type="checkbox" onchange="toggleItem(this)">
+                <span>Papel higiênico</span>
+            </label>
+            <label class="item">
+                <input type="checkbox" onchange="toggleItem(this)">
+                <span>Desinfetante</span>
+            </label>
+        </div>
+
+        <button class="reset-btn" onclick="resetList()">🔄 Desmarcar Tudo (Novo Mês)</button>
+    </div>
+
+    <script>
+        function toggleItem(checkbox) {
+            const item = checkbox.parentElement;
+            if (checkbox.checked) {
+                item.classList.add('checked');
+            } else {
+                item.classList.remove('checked');
+            }
+        }
+
+        function resetList() {
+            const checkboxes = document.querySelectorAll('input[type="checkbox"]');
+            checkboxes.forEach(cb => {
+                cb.checked = false;
+                cb.parentElement.classList.remove('checked');
+            });
+        }
+    </script>
+</body>
+</html>
